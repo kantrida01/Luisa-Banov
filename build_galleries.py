@@ -5,7 +5,7 @@ from urllib.parse import quote, unquote
 root = Path("images")
 out = Path("_site")
 source = Path("index.html").read_text(encoding="utf-8")
-panels = {2:"raeume",3:"wald-und-baeume",4:"formen",5:"schnee",6:"zick-zack-linie",7:"meer-und-die-moewen",8:"ucka-der-berg-und-das-meer",9:"maja",10:"sternen-turnerin",11:"situative-raum-malerei"}
+panels = {1:"sternenstaub",2:"raeume",3:"wald-und-baeume",4:"formen",5:"schnee",6:"zick-zack-linie",7:"meer-und-die-moewen",8:"ucka-der-berg-und-das-meer",9:"maja",10:"sternen-turnerin",11:"situative-raum-malerei"}
 extensions = {".jpg",".jpeg",".png",".webp",".gif",".avif",".svg"}
 def natural(p):
     return [int(x) if x.isdigit() else x.casefold() for x in re.split(r"(\d+)",p.name)]
@@ -13,6 +13,8 @@ def caption(p, panel):
     s = re.sub(r"^\d+[a-z]?-?", "", p.stem, flags=re.I)
     s = re.sub(r" ?\(\d+\)$", "", s)
     s = re.sub(r"(\d{4})-(\d{2})$", r"\1/\2", s)
+    if panel == "sternenstaub":
+        return "sternenstaub"
     if panel == "situative-raum-malerei":
         year = re.search(r"-(20\d{2})$",s)
         return "installative und situative malerei" + (" · "+year[1] if year else "")
@@ -46,7 +48,12 @@ def rebuild(m):
             url = quote(p.as_posix(),safe="/")
             rows.append(f'                  <div class="empty-frame" data-title="{title}">\n                    <img src="{url}" alt="{title}">\n                  </div>')
         return g[1]+"\n"+"\n".join(rows)+"\n                "+g[2]
-    result,n = grid.subn(replace,m[0])
+    section_html = m[0]
+    if panel == "sternenstaub" and not grid.search(section_html):
+        heading = '<h2 class="serie-heading-small">sternenstaub</h2>'
+        if section_html.count(heading) != 1: raise ValueError("Sternenstaub heading missing")
+        section_html = section_html.replace(heading, heading + '\n              <div class="series-container">\n                <div class="series-frames"></div>\n              </div>', 1)
+    result,n = grid.subn(replace,section_html)
     if n != 1: raise ValueError(f"Galeriestruktur unerwartet: {panel}")
     seen[panel] = seen.get(panel,0)+1
     return result
