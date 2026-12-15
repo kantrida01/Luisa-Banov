@@ -14,10 +14,13 @@ def caption(p, panel):
     s = re.sub(r" ?\(\d+\)$", "", s)
     s = re.sub(r"(\d{4})-(\d{2})$", r"\1/\2", s)
     if panel == "sternenstaub":
-        return "sternenstaub"
-    if panel == "situative-raum-malerei":
-        year = re.search(r"-(20\d{2})$",s)
-        return "installative und situative malerei" + (" · "+year[1] if year else "")
+        match = re.fullmatch(r"(?:(\d+)x-)?din-a4-fotokopietechnik-(\d{4})", s, re.I)
+        if match:
+            size = (match[1] + " × " if match[1] else "") + "DIN A4"
+            return "Fotokopietechnik · " + size + " · " + match[2]
+    if panel == "situative-raum-malerei" and s.startswith("situative-wandmalerei"):
+        year = re.search(r"-(20\d{2})$", s)
+        return "situative wandmalerei" + (" · " + year[1] if year else "")
     year = re.search(r"-(?:19|20)\d{2}(?:/\d{2})?$",s)
     y = year[0][1:] if year else ""
     if year: s = s[:year.start()]
@@ -46,13 +49,9 @@ def rebuild(m):
         for p in dirs[panel]:
             title = html.escape(old.get(p.name, caption(p,panel)),quote=True)
             url = quote(p.as_posix(),safe="/")
-            rows.append(f'                  <div class="empty-frame" data-title="{title}">\n                    <img src="{url}" alt="{title}">\n                  </div>')
+            rows.append(f'                  <div class="empty-frame" data-title="{title}">\n                    <img src="{url}" alt="{title}" loading="lazy" decoding="async">\n                  </div>')
         return g[1]+"\n"+"\n".join(rows)+"\n                "+g[2]
     section_html = m[0]
-    if panel == "sternenstaub" and not grid.search(section_html):
-        heading = '<h2 class="serie-heading-small">sternenstaub</h2>'
-        if section_html.count(heading) != 1: raise ValueError("Sternenstaub heading missing")
-        section_html = section_html.replace(heading, heading + '\n              <div class="series-container">\n                <div class="series-frames"></div>\n              </div>', 1)
     result,n = grid.subn(replace,section_html)
     if n != 1: raise ValueError(f"Galeriestruktur unerwartet: {panel}")
     seen[panel] = seen.get(panel,0)+1
