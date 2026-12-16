@@ -107,7 +107,7 @@ def rebuild(m):
                 title = re.sub(r"\bwastelands\b\s*(?:·\s*)?", "platform münchen „wastelands“ · ", title, flags=re.I)
             if panel == "situative-raum-malerei" and re.search(r"\bnawc\b", p.stem, flags=re.I):
                 title = re.sub(r"\s*·\s*\bnawc\b|\bnawc\b\s*·\s*|\bnawc\b", "", title, flags=re.I).strip()
-                title = "nawc · " + title.strip(" ·")
+                title = "nawc hohenbrunn · " + title.strip(" ·")
             title = html.escape(title,quote=True)
             url = quote(p.as_posix(),safe="/")
             rows.append(f'                  <div class="empty-frame" data-title="{title}">\n                    <img src="{url}" alt="{title}" loading="lazy" decoding="async">\n                  </div>')
