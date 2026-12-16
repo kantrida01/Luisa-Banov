@@ -17,7 +17,7 @@ def caption(p, panel):
         match = re.fullmatch(r"(?:(\d+)x-)?din-a4-fotokopietechnik-(\d{4})", s, re.I)
         if match:
             size = (match[1] + " × " if match[1] else "") + "DIN A4"
-            return "Fotokopietechnik · " + size + " · " + match[2]
+            return "fotokopietechnik · " + size.lower() + " · " + match[2]
     if panel == "situative-raum-malerei" and s.startswith("situative-wandmalerei"):
         year = re.search(r"-(20\d{2})$", s)
         return "situative wandmalerei" + (" · " + year[1] if year else "")
