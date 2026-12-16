@@ -53,7 +53,7 @@ def rebuild(m):
                 # Preserve multi-word names and titles as a unit.
                 title = re.sub(r"^([^\W\d_]+(?: laurus| 1)?)(?![\w.·]|\s*(?:·|1\b|laurus\b))", r"\1 ·", title, count=1, flags=re.I)
             if panel == "raeume" and re.match(r"^\d+-welcome(?:-|$)", p.stem, flags=re.I):
-                title = "welcome 1 · 2024"
+                title = "galerie gedok · welcome · 2024"
             if panel == "raeume" and p.stem.casefold() == "02-raeume":
                 title = "räume · beschreibung fehlt"
             if panel == "raeume" and p.stem.casefold() == "07-raeume-lackspray-auf-glas-metallrahmen-13x10-2018":
