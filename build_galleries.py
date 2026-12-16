@@ -62,6 +62,8 @@ def rebuild(m):
                 title = title.replace("tusche baumwollstoff", "tusche, baumwollstoff")
             if panel == "raeume" and p.stem.casefold() == "05-raeume-tusche-und-papier-ausgeschnittene-leinwand":
                 title = "räume · tusche und papier, ausgeschnittene leinwand"
+            if panel == "raeume" and p.stem.casefold() == "08-raeume-acrylstift-auf-glas-d-13cm-2025":
+                title = "räume · acrylstift auf glas · d 13 cm · 2025"
             title = html.escape(title,quote=True)
             url = quote(p.as_posix(),safe="/")
             rows.append(f'                  <div class="empty-frame" data-title="{title}">\n                    <img src="{url}" alt="{title}" loading="lazy" decoding="async">\n                  </div>')
