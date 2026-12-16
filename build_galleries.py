@@ -79,6 +79,8 @@ def rebuild(m):
                 title = re.sub(r"^(wald(?: und (?:see|berge?))?|bäume|baum)\s+(?:·\s*)?(?=\S)", r"\1 · ", title, count=1, flags=re.I)
             # Apply the detail separator consistently across all galleries.
             title = re.sub(r"\s+(?:·\s*)?detail\b", " · detail", title, flags=re.I)
+            if panel == "wald-und-baeume" and p.stem.casefold() == "13-baeume-oel-auf-mit-leinenstoff-ueberzoegene-malplatte-50x30-2005":
+                title = "bäume · öl auf mit leinenstoff überzogener malplatte · 50 × 30 cm · 2005"
             title = html.escape(title,quote=True)
             url = quote(p.as_posix(),safe="/")
             rows.append(f'                  <div class="empty-frame" data-title="{title}">\n                    <img src="{url}" alt="{title}" loading="lazy" decoding="async">\n                  </div>')
