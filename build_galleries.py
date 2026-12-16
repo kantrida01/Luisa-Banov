@@ -74,6 +74,9 @@ def rebuild(m):
                 title = "abrisshaus münchen · 2017"
             if panel == "raeume" and p.stem.casefold() in ("10-galerie-laurus", "18-galerie-laurus",):
                 title = "galerie laurus · 2022"
+            if panel == "wald-und-baeume":
+                # Keep complete artwork titles together, without duplicate separators.
+                title = re.sub(r"^(wald(?: und (?:see|berge?))?|bäume|baum)\s+(?:·\s*)?(?=\S)", r"\1 · ", title, count=1, flags=re.I)
             title = html.escape(title,quote=True)
             url = quote(p.as_posix(),safe="/")
             rows.append(f'                  <div class="empty-frame" data-title="{title}">\n                    <img src="{url}" alt="{title}" loading="lazy" decoding="async">\n                  </div>')
