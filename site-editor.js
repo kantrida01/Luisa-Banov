@@ -132,8 +132,27 @@
       const response = await fetch(url, {cache:"no-store", credentials:"omit"});
       if (!response.ok) throw new Error("Die aktuelle Textdatei konnte nicht geladen werden.");
       const latest = await response.json();
-      for (const key of changed.keys()) {
-        if (latest[key] !== base[key]) throw new Error("Ein bearbeiteter Text wurde zwischenzeitlich auf GitHub geändert. Bitte nach der Veröffentlichung neu laden.");
+      for (const [key, value] of changed) {
+        if (latest[key] === value) {
+          const field = fields.get(key);
+          field.original = value;
+          base[key] = value;
+          changed.delete(key);
+        }
+      }
+      if (!changed.size) {
+        refresh();
+        status.textContent = "Alle Änderungen sind bereits auf GitHub gespeichert.";
+        return;
+      }
+      for (const [key, value] of changed) {
+        if (latest[key] !== base[key]) {
+          const field = fields.get(key);
+          const current = latest[key] ?? "Keine manuelle Korrektur";
+          if (!confirm(field.label + " wurde zwischenzeitlich geändert.\n\nGitHub: " + current + "\n\nDeine Fassung: " + value + "\n\nDeine Fassung übernehmen?")) {
+            throw new Error("Speichern abgebrochen. Deine Vorschau bleibt erhalten.");
+          }
+        }
       }
       const merged = Object.assign(Object.create(null), latest);
       for (const [key, value] of changed) merged[key] = value;
