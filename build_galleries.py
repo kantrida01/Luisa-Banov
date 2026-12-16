@@ -72,6 +72,8 @@ def rebuild(m):
                 title = "beschreibung fehlt · 2022"
             if panel == "raeume" and p.stem.casefold() == "19-er":
                 title = "abrisshaus münchen"
+            if panel == "raeume" and p.stem.casefold() in ("10-galerie-laurus", "18-galerie-laurus",):
+                title = "galerie laurus · 2022"
             title = html.escape(title,quote=True)
             url = quote(p.as_posix(),safe="/")
             rows.append(f'                  <div class="empty-frame" data-title="{title}">\n                    <img src="{url}" alt="{title}" loading="lazy" decoding="async">\n                  </div>')
