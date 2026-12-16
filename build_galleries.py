@@ -71,7 +71,7 @@ def rebuild(m):
             if panel == "raeume" and p.stem.casefold() == "20-20220618_134154":
                 title = "beschreibung fehlt · 2022"
             if panel == "raeume" and p.stem.casefold() == "19-er":
-                title = "abrisshaus münchen"
+                title = "abrisshaus münchen · 2017"
             if panel == "raeume" and p.stem.casefold() in ("10-galerie-laurus", "18-galerie-laurus",):
                 title = "galerie laurus · 2022"
             title = html.escape(title,quote=True)
