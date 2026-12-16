@@ -47,7 +47,12 @@ def rebuild(m):
     def replace(g):
         rows = []
         for p in dirs[panel]:
-            title = html.escape(old.get(p.name, caption(p,panel)),quote=True)
+            title = old.get(p.name, caption(p,panel))
+            if panel == "raeume":
+                # Separate the opening title from the remaining caption.
+                # Preserve multi-word names and titles as a unit.
+                title = re.sub(r"^([^\W\d_]+(?: laurus| 1)?)(?![\w.])", r"\1.", title, count=1, flags=re.I)
+            title = html.escape(title,quote=True)
             url = quote(p.as_posix(),safe="/")
             rows.append(f'                  <div class="empty-frame" data-title="{title}">\n                    <img src="{url}" alt="{title}" loading="lazy" decoding="async">\n                  </div>')
         return g[1]+"\n"+"\n".join(rows)+"\n                "+g[2]
