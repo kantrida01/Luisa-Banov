@@ -55,7 +55,7 @@ def rebuild(m):
             if panel == "raeume" and re.match(r"^\d+-welcome(?:-|$)", p.stem, flags=re.I):
                 title = "welcome 1 · 2024"
             if panel == "raeume" and p.stem.casefold() == "02-raeume":
-                title = "räume"
+                title = "räume · beschreibung fehlt"
             if panel == "raeume" and p.stem.casefold() == "07-raeume-lackspray-auf-glas-metallrahmen-13x10-2018":
                 title = title.replace("glas metallrahmen", "glas, metallrahmen")
             if panel == "raeume" and p.stem.casefold() == "01-raeume-tusche-baumwollstoff-30x20-2021":
