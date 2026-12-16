@@ -88,7 +88,7 @@ def rebuild(m):
             if panel == "formen" and p.stem.casefold() == "12-formen-in-raeumen-silber-farbe-auf-pappe-geklebt-auf-spanplatte-20x30-2004":
                 title = re.sub(r"^in räumen\b\s*(?:·\s*)?", "", title, count=1, flags=re.I).strip()
             if panel == "formen" and p.stem.casefold() == "12-formen-in-raeumen-silber-farbe-auf-pappe-geklebt-auf-spanplatte-20x30-2004":
-                title = title.replace("silber farbe", "silberfarbe")
+                title = "silberfarbe auf pappe, geklebt auf spanplatte · 20 × 30 cm · 2004"
             title = html.escape(title,quote=True)
             url = quote(p.as_posix(),safe="/")
             rows.append(f'                  <div class="empty-frame" data-title="{title}">\n                    <img src="{url}" alt="{title}" loading="lazy" decoding="async">\n                  </div>')
