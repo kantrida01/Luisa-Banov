@@ -59,7 +59,7 @@ def rebuild(m):
             if panel == "raeume" and p.stem.casefold() == "07-raeume-lackspray-auf-glas-metallrahmen-13x10-2018":
                 title = title.replace("glas metallrahmen", "glas, metallrahmen")
             if panel == "raeume" and p.stem.casefold() == "01-raeume-tusche-baumwollstoff-30x20-2021":
-                title = title.replace("tusche baumwollstoff", "tusche, baumwollstoff")
+                title = "räume · tusche auf baumwollstoff · 30 × 20 cm · 2021"
             if panel == "raeume" and p.stem.casefold() == "05-raeume-tusche-und-papier-ausgeschnittene-leinwand":
                 title = "räume · tusche und papier, ausgeschnittene leinwand"
             if panel == "raeume" and p.stem.casefold() == "08-raeume-acrylstift-auf-glas-d-13cm-2025":
