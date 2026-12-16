@@ -1,10 +1,14 @@
 from pathlib import Path
-import html, re, shutil
+import html, re, shutil, json
 from urllib.parse import quote, unquote
 
 root = Path("images")
 out = Path("_site")
 source = Path("index.html").read_text(encoding="utf-8")
+overrides = json.loads(Path("text_overrides.json").read_text(encoding="utf-8"))
+if not isinstance(overrides, dict) or any(not isinstance(value, str) for value in overrides.values()):
+    raise ValueError("Textkorrekturen müssen eine JSON-Tabelle mit Textwerten sein.")
+
 panels = {1:"sternenstaub",2:"raeume",3:"wald-und-baeume",4:"formen",5:"schnee",6:"zick-zack-linie",7:"meer-und-die-moewen",8:"ucka-der-berg-und-das-meer",9:"maja",10:"sternen-turnerin",11:"situative-raum-malerei"}
 extensions = {".jpg",".jpeg",".png",".webp",".gif",".avif",".svg"}
 def natural(p):
@@ -108,6 +112,7 @@ def rebuild(m):
             if panel == "situative-raum-malerei" and re.search(r"\bnawc\b", p.stem, flags=re.I):
                 title = re.sub(r"\s*·\s*\bnawc\b|\bnawc\b\s*·\s*|\bnawc\b", "", title, flags=re.I).strip()
                 title = "nawc hohenbrunn · " + title.strip(" ·")
+            title = overrides.get("caption:" + p.as_posix(), title)
             title = html.escape(title,quote=True)
             url = quote(p.as_posix(),safe="/")
             rows.append(f'                  <div class="empty-frame" data-title="{title}">\n                    <img src="{url}" alt="{title}" loading="lazy" decoding="async">\n                  </div>')
@@ -120,6 +125,11 @@ def rebuild(m):
 built = section.sub(rebuild,source)
 if any(seen.get(p)!=2 for p in panels.values()): raise ValueError(str(seen))
 out.mkdir(exist_ok=True)
+editor_data = json.dumps(overrides, ensure_ascii=True).replace("<", "\\u003c")
+editor_markup = '<script type="application/json" id="site-text-overrides">' + editor_data + '</script>\n<script src="site-editor.js"></script>\n'
+if "</body>" not in built:
+    raise ValueError("HTML-Ende fehlt")
+built = built.replace("</body>", editor_markup + "</body>", 1)
 (out/"index.html").write_text(built,encoding="utf-8")
 shutil.copytree(root,out/root,dirs_exist_ok=True,ignore=shutil.ignore_patterns("alt","Extra kmmt nicht drann",".gitkeep"))
 for p in Path(".").iterdir():
