@@ -93,6 +93,10 @@ def rebuild(m):
                 title = re.sub(r"\bmuster\b\s*(?:[·.]\s*)?(?=\S)", "muster · ", title, flags=re.I)
             if panel == "zick-zack-linie" and p.stem.casefold() == "09-muster-acryl-und-oel-auf-spanplatte-20x30-2002-2":
                 title = "muster · acryl und öl auf spanplatte · 20 × 30 cm · 2002"
+            if panel == "ucka-der-berg-und-das-meer":
+                for prefix in ("ucka der berg", "učka der berg"):
+                    if title.startswith(prefix + " ") and not title.startswith(prefix + " ·"):
+                        title = prefix + " · " + title[len(prefix):].lstrip()
             title = html.escape(title,quote=True)
             url = quote(p.as_posix(),safe="/")
             rows.append(f'                  <div class="empty-frame" data-title="{title}">\n                    <img src="{url}" alt="{title}" loading="lazy" decoding="async">\n                  </div>')
