@@ -68,6 +68,8 @@ def rebuild(m):
                 title = "galerie laurus"
             if panel == "raeume" and p.stem.casefold() == "14-oeffnung-acrylstift-auf-papier-ca-60x60-2017":
                 title = "öffnung · acrylstift auf papier · ca. 60 × 60 cm · 2017"
+            if panel == "raeume" and p.stem.casefold() == "20-20220618_134154":
+                title = "beschreibung fehlt · 2022"
             title = html.escape(title,quote=True)
             url = quote(p.as_posix(),safe="/")
             rows.append(f'                  <div class="empty-frame" data-title="{title}">\n                    <img src="{url}" alt="{title}" loading="lazy" decoding="async">\n                  </div>')
