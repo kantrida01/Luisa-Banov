@@ -99,6 +99,8 @@ def rebuild(m):
                 title = "acryllack auf pappe · 12 × 12 cm · 1999"
             if panel == "ucka-der-berg-und-das-meer" and p.stem.casefold() == "07-ucka-der-berg-12x12-acryllack-auf-pappe-1999-wagu":
                 title = "acryllack auf pappe · 12 × 12 cm · 1999"
+            if panel == "maja":
+                title = re.sub(r"\bma[jy]a\b\s*(?:·\s*)?", "", title, flags=re.I).strip()
             title = html.escape(title,quote=True)
             url = quote(p.as_posix(),safe="/")
             rows.append(f'                  <div class="empty-frame" data-title="{title}">\n                    <img src="{url}" alt="{title}" loading="lazy" decoding="async">\n                  </div>')
