@@ -105,6 +105,9 @@ def rebuild(m):
                 title = re.sub(r"^sternen[ -]+turnerin\b\s*(?:·\s*)?", "", title, count=1, flags=re.I).strip()
             if panel == "situative-raum-malerei" and p.stem.casefold() == "21-wastelands-gates-1-2-3-we-are-on-the-road-to-nowhere-graphite-tusche-auf-papier-alu-oel-und-tusche-auf-reispapier-220x100-platform-bhaubner-2023-0712-11":
                 title = re.sub(r"\bwastelands\b\s*(?:·\s*)?", "platform münchen „wastelands“ · ", title, flags=re.I)
+            if panel == "situative-raum-malerei" and re.search(r"\bnawc\b", p.stem, flags=re.I):
+                title = re.sub(r"\s*·\s*\bnawc\b|\bnawc\b\s*·\s*|\bnawc\b", "", title, flags=re.I).strip()
+                title = "nawc · " + title.strip(" ·")
             title = html.escape(title,quote=True)
             url = quote(p.as_posix(),safe="/")
             rows.append(f'                  <div class="empty-frame" data-title="{title}">\n                    <img src="{url}" alt="{title}" loading="lazy" decoding="async">\n                  </div>')
