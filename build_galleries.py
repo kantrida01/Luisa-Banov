@@ -83,6 +83,8 @@ def rebuild(m):
                 title = "bäume · öl auf mit leinenstoff überzogener malplatte · 50 × 30 cm · 2005"
             if panel == "wald-und-baeume" and p.stem.casefold() == "06-wald-und-see-graphit-und-acryl-auf-leinwand-30x35-2006":
                 title = "wald und see · graphit und acryl auf leinwand · 30 × 35 cm · 2006"
+            if panel == "formen":
+                title = re.sub(r"^formen(?=\s|$)\s*(?:·\s*)?", "formen · ", title, count=1, flags=re.I).rstrip()
             title = html.escape(title,quote=True)
             url = quote(p.as_posix(),safe="/")
             rows.append(f'                  <div class="empty-frame" data-title="{title}">\n                    <img src="{url}" alt="{title}" loading="lazy" decoding="async">\n                  </div>')
